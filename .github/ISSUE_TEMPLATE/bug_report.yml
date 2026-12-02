@@ -1,0 +1,136 @@
+name: "🐞 Bug 报告 / Bug report"
+description: "模块加载失败、SUSFS 接口异常、构建或刷入出错 / Module fails to load, SUSFS interfaces misbehave, build or flash errors"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 提交前请先自查 / Before submitting
+
+        - 本模块按 **KMI 变体** 分别构建（如 `susfs_guard_lkm-android14-6.1.ko`），**不同变体不能混用**。请确认你加载的 `.ko` 或刷入的 zip 与设备内核（`uname -r`）匹配。
+        - 请先搜索 [已有 issue](https://github.com/supervooc/susfs4ksu-lkm/issues?q=is%3Aissue)，并阅读 [PROC_INTERFACES.md](https://github.com/supervooc/susfs4ksu-lkm/blob/main/PROC_INTERFACES.md)。
+        - 信息不全的 issue 会被要求补充，请尽量一次性填完整（尤其是内核版本与日志）。
+
+        This module is built **per KMI variant** and variants are **not interchangeable** — confirm the `.ko` / zip matches your device kernel. Please search existing issues and read `PROC_INTERFACES.md` first.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "提交前检查 / Preflight"
+      description: "全部勾选后才提交 / tick all of these before submitting"
+      options:
+        - label: "我已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate"
+          required: true
+        - label: "我已阅读 README 与 PROC_INTERFACES.md / I have read README and PROC_INTERFACES.md"
+          required: true
+        - label: "我使用的 KMI 变体与设备内核匹配 / The KMI variant matches my device kernel"
+          required: true
+  - type: input
+    id: device
+    attributes:
+      label: "设备型号 / Device model"
+      description: "品牌 + 型号 + 代号 / brand + model + codename"
+      placeholder: "例如 / e.g. Xiaomi 14 (houji)"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: "Android 版本 / Android version"
+      description: "版本号与 SDK / release and SDK level"
+      placeholder: "例如 / e.g. Android 14 (SDK 34)"
+    validations:
+      required: true
+  - type: input
+    id: kernel
+    attributes:
+      label: "内核版本 / Kernel version"
+      description: "`uname -r` 的完整输出 / full output of `uname -r`"
+      placeholder: "例如 / e.g. 6.1.75-android14-11-g1234567890ab"
+    validations:
+      required: true
+  - type: dropdown
+    id: kmi
+    attributes:
+      label: "KMI 变体 / KMI variant"
+      description: "你实际加载的 .ko 对应的变体 / the variant of the .ko you actually loaded"
+      options:
+        - android12-5.10
+        - android13-5.10
+        - android13-5.15
+        - android14-5.15
+        - android14-6.1
+        - android15-6.6
+        - android16-6.12
+        - android17-6.18
+        - 不确定 / Not sure
+    validations:
+      required: true
+  - type: input
+    id: module_version
+    attributes:
+      label: "模块版本 / Module version"
+      description: "release tag、commit 或 .ko / zip 文件名 / release tag, commit, or the .ko / zip filename"
+      placeholder: "例如 / e.g. v0.9.0，susfs_guard_lkm-module-xxx-arm64.zip"
+    validations:
+      required: true
+  - type: dropdown
+    id: root_manager
+    attributes:
+      label: "Root 管理器 / Root manager"
+      description: "KernelSU 及其 fork / KernelSU and its forks"
+      options:
+        - KernelSU
+        - SukiSU-Ultra
+        - 其他 KernelSU fork / Other KernelSU fork
+        - 没有 KernelSU，使用 susfs_insmod / No KernelSU, using susfs_insmod
+        - 其他 / Other
+    validations:
+      required: true
+  - type: dropdown
+    id: load_method
+    attributes:
+      label: "加载方式 / Loading method"
+      options:
+        - 刷入 KernelSU 模块 zip，开机自动加载 / KernelSU module zip, auto-load at boot
+        - ksud insmod
+        - susfs_insmod
+        - 手动 insmod / Manual insmod
+        - 加载失败，未加载 / Failed to load
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: "问题描述 / What happened"
+      description: "实际现象、完整报错文本，以及你期望的结果 / Actual symptom, the exact error text, and what you expected"
+      placeholder: "例如 / e.g. 刷入后 /proc/susfs_* 不存在；dmesg 报 unknown symbol in module ..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "复现步骤 / Steps to reproduce"
+      description: "尽量具体：执行的命令、涉及的路径、是否稳定复现 / Be specific: commands, paths, reproducible or not"
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "日志 / Logs"
+      description: "请贴相关日志：`dmesg | grep -i susfs`、加载器输出、logcat；另附 `uname -a` 与 `getprop ro.build.fingerprint` / paste relevant logs plus `uname -a` and `getprop ro.build.fingerprint`"
+      render: shell
+      placeholder: "dmesg / logcat / 加载器输出 / loader output"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: "补充信息 / Additional context"
+      description: "例如：系统是否已自带 SUSFS、是否修改过 kmi_override、是否启用 early_load、是否在官方 GKI 上复现 / e.g. built-in SUSFS present, kmi_override modified, early_load enabled, reproduces on stock GKI"
+    validations:
+      required: false
