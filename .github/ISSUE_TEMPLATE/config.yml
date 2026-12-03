@@ -1,0 +1,13 @@
+# Issue 模板选择页配置 / configuration for the issue-template chooser
+# 参考 / docs: https://docs.github.com/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+blank_issues_enabled: false
+contact_links:
+  - name: "📖 /proc 接口文档 / PROC_INTERFACES.md"
+    url: https://github.com/supervooc/susfs4ksu-lkm/blob/main/PROC_INTERFACES.md
+    about: 全部 /proc 控制节点、读写方式、取值范围与单位 | Every /proc control node, how to read/write it, accepted values and units
+  - name: "🌐 官网与安装说明 / Website & install guide"
+    url: https://supervooc.github.io/susfs4ksu-lkm/
+    about: 支持的 KMI 列表、刷入/加载方式、常见问题 | Supported KMIs, flashing/loading methods, FAQ
+  - name: "💬 QQ 群交流 / QQ group chat"
+    url: https://qm.qq.com/q/yMYVB9m0VO
+    about: 群号 1125256073 —— 适合快速确认“某个设备/内核组合到底支不支持” | Group ID 1125256073 — quick help on whether a device/kernel combo is supported
